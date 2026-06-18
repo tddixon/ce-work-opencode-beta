@@ -1,0 +1,34 @@
+# Compound Engineering local config — DUAL RUNNER (Codex + OpenCode).
+# Copy relevant keys into <repo-root>/.compound-engineering/config.local.yaml.
+# This file is documentation/template only. It is machine-local and gitignored.
+#
+# /ce-work-beta          -> Codex implementation (reads the Codex keys below)
+# /ce-work-opencode-beta -> OpenCode implementation (reads the OpenCode keys below)
+#
+# Keep `work_delegate: codex` so /ce-work-beta keeps delegating to Codex. The
+# OpenCode command hard-defaults to OpenCode regardless of work_delegate, so
+# both paths work side by side.
+
+# --- Work delegation (Codex) -- used by /ce-work-beta ---
+work_delegate: codex           # codex | false
+work_delegate_consent: true    # true | false
+work_delegate_decision: auto   # auto | ask
+work_delegate_sandbox: yolo    # yolo | full-auto
+work_delegate_model: gpt-5.5   # any valid codex model
+work_delegate_effort: high     # minimal | low | medium | high | xhigh
+
+# --- OpenCode delegation -- used by /ce-work-opencode-beta ---
+# Model IDs use OpenCode's `provider/model` format. Verify against `opencode models`.
+work_delegate_opencode_model: zai-coding-plan/glm-5.2   # GLM-5.2 (Z.AI Coding Plan)
+work_delegate_opencode_agent: build                     # build | plan
+work_delegate_opencode_variant: high                    # high | max | minimal (--variant)
+# work_delegate_opencode_config: .opencode.json         # only if your project uses one
+
+# Review after OpenCode implementation
+work_delegate_reviewer: codex  # codex | claude
+
+# Per-run overrides (highest priority; no config change needed):
+#   /ce-work-opencode-beta <plan> model:kimi-for-coding/k2p7   (Kimi K2.7 Code)
+#   /ce-work-opencode-beta <plan> model:moonshotai/kimi-k2.6   (Kimi K2.6)
+#   /ce-work-opencode-beta <plan> model:zai/glm-5.1            (GLM-5.1)
+#   /ce-work-opencode-beta <plan> reviewer:claude              (review with Claude instead)
